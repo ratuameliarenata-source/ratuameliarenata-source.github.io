@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile Ratu Amelia</title>
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #1a1a1a;
+      color: #f0f0f0;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1, h2, h3 {
+      color: #ff1e1e;
+      text-shadow: 0 0 8px #ff1e1e;
+    }
+    nav {
+      width: 100%;
+      max-width: 900px;
+      background: #330000;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 15px #ff1e1e;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+    }
+    nav ul li {
+      margin: 0 20px;
+    }
+    nav ul li a {
+      display: block;
+      padding: 15px 10px;
+      color: #ff1e1e;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease, border-bottom 0.3s ease;
+      border-bottom: 3px solid transparent;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #fff;
+      border-bottom: 3px solid #ff1e1e;
+    }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      background: #2a0000;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 0 25px #ff1e1e;
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+    section.active {
+      display: block;
+    }
+
+    /* Animasi fadeIn */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* About Me Animasi teks */
+    .about-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      animation: typing 3s steps(40) forwards, blink 0.75s step-end infinite;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #ff1e1e;
+      max-width: 100%;
+      margin-top: 15px;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+
+    /* My Skill Animasi pulse */
+    .skill-item {
+      background: #440000;
+      margin: 15px 0;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ff1e1e;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 10px #ff1e1e;
+      }
+      50% {
+        box-shadow: 0 0 20px #ff4c4c;
+      }
+    }
+
+    /* Hobi list styling */
+    .hobi-list {
+      list-style: none;
+      margin-top: 15px;
+    }
+    .hobi-list li {
+      margin-bottom: 20px;
+      background: #440000;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px #ff1e1e;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+    .hobi-list li:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #ff4c4c;
+    }
+    .hobi-list li strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+      color: #ff1e1e;
+    }
+
+    /* Pendidikan styling */
+    .pendidikan-list {
+      margin-top: 15px;
+      background: #440000;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px #ff1e1e;
+    }
+    .pendidikan-list p {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    /* Contact Me styling */
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 25px;
+    }
+    .contact-icon {
+      color: #ff1e1e;
+      font-size: 3rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, color 0.3s ease;
+      position: relative;
+    }
+    .contact-icon:hover {
+      color: #ff4c4c;
+      transform: scale(1.2);
+    }
+    /* Tooltip */
+    .tooltip {
+      position: absolute;
+      bottom: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff1e1e;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      user-select: none;
+      z-index: 10;
+    }
+    .contact-icon:hover .tooltip {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+      }
+      nav ul li {
+        margin: 10px 0;
+      }
+      .contact-icons {
+        gap: 20px;
+      }
+    }
+  </style>
+  <!-- Icon library for Instagram and WhatsApp -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <h1>Profil Ratu Amelia</h1>
+  <nav>
+    <ul>
+      <li><a href="#" class="active" data-target="about">About Me</a></li>
+      <li><a href="#" data-target="skill">My Skill</a></li>
+      <li><a href="#" data-target="hobi">Hobi</a></li>
+      <li><a href="#" data-target="pendidikan">Jenjang Pendidikan</a></li>
+      <li><a href="#" data-target="contact">Contact Me</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="about" class="active" aria-label="About Me">
+      <h2>About Me</h2>
+      <p class="about-text">
+        Saya Ratu Amelia, seorang pelajar di SMK Negeri 7 Batam, jurusan Rekayasa Perangkat Lunak, dan saya kelas 10.
+      </p>
+    </section>
+
+    <section id="skill" aria-label="My Skill">
+      <h2>My Skill</h2>
+      <div class="skill-item">
+        Saya sedang mempelajari drum dan skateboard.
+      </div>
+    </section>
+
+    <section id="hobi" aria-label="Hobi">
+      <h2>Hobi</h2>
+      <ul class="hobi-list">
+        <li>
+          <strong>Fotografi</strong>
+          Menangkap momen dan keindahan melalui lensa kamera, selalu mencari sudut unik untuk ekspresi visual yang menarik.
+        </li>
+        <li>
+          <strong>Basket dan Skateboard</strong>
+          Aktif bermain basket dan skateboard untuk menjaga kebugaran fisik, dan ketangkasan.
+        </li>
+        <li>
+          <strong>Menyanyi</strong>
+          Menyalurkan kreativitas melalui suara dan melatih vokal dan berbagai genre musik untuk performa yang lebih baik.
+        </li>
+      </ul>
+    </section>
+
+    <section id="pendidikan" aria-label="Jenjang Pendidikan">
+      <h2>Jenjang Pendidikan</h2>
+      <div class="pendidikan-list">
+        <p><strong>SD:</strong> SDN 010 Bengkong</p>
+        <p><strong>SMP:</strong> SMP Negeri 6 Batam</p>
+        <p><strong>SMK:</strong> SMK Negeri 7 Batam</p>
+      </div>
+    </section>
+
+    <section id="contact" aria-label="Contact Me">
+      <h2>Contact Me</h2>
+      <div class="contact-icons">
+        <div class="contact-icon" id="instagram" tabindex="0" role="button" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+          <div class="tooltip">ratuamelia___</div>
+        </div>
+        <div class="contact-icon" id="whatsapp" tabindex="0" role="button" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+          <div class="tooltip">+6285195029212</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Navigasi menu
+    const links = document.querySelectorAll('nav ul li a');
+    const sections = document.querySelectorAll('main section');
+
+    links.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        // Remove active class from all links
+        links.forEach(l => l.classList.remove('active'));
+        // Add active to clicked link
+        link.classList.add('active');
+
+        // Show corresponding section
+        const target = link.getAttribute('data-target');
+        sections.forEach(section => {
+          if(section.id === target) {
+            section.classList.add('active');
+          } else {
+            section.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // Keyboard accessibility for contact icons
+    const instagram = document.getElementById('instagram');
+    const whatsapp = document.getElementById('whatsapp');
+
+    instagram.addEventListener('click', () => {
+      alert('Instagram: ratuamelia___');
+    });
+    instagram.addEventListener('keypress', e => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        instagram.click();
+      }
+    });
+
+    whatsapp.addEventListener('click', () => {
+      alert('WhatsApp: +6285195029212');
+    });
+    whatsapp.addEventListener('keypress', e => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        whatsapp.click();
+      }
+    });
+  </script>
+</body>
+</html>
